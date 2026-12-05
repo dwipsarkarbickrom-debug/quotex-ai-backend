@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="Quotex trading journal, screenshot-based AI review, reports and backup.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>AI Trading Assistant — Quotex Journal</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--txt:#edf3fb;--muted:#9aabc0;--green:#31d69a;--red:#ff6b78;--gold:#f5c76b;--blue:#72a7ff}
@@ -92,4 +95,8 @@ $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new File
 $('clearData').onclick=()=>{if(confirm('সতর্কতা: সব ট্রেড স্থায়ীভাবে মুছে যাবে। আগে ব্যাকআপ নিয়েছ?')&&confirm('নিশ্চিত?')){trades=[];save()}};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{const target=$(b.dataset.tab);if(!target)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');target.classList.add('active');if(b.dataset.tab==='reports')calendar()}));
 render();calendar();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker registration failed:', err)));
+}
 </script></body></html>
